@@ -1,0 +1,331 @@
+/* Create Diet Page Styles */
+.page-header {
+    margin-bottom: 40px;
+}
+
+.page-header h1 {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 2.2rem;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+}
+
+.page-header p {
+    color: var(--text-light);
+    font-size: 1.1rem;
+}
+
+.calories-display {
+    margin-bottom: 40px;
+}
+
+.calories-card {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    border-radius: var(--radius);
+    padding: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    box-shadow: var(--shadow);
+}
+
+.calories-info h3 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    opacity: 0.9;
+}
+
+.calories-value {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.calories-source {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.calories-actions .btn-outline {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: white;
+    color: white;
+}
+
+.calories-actions .btn-outline:hover {
+    background-color: white;
+    color: var(--primary-color);
+}
+
+.diet-options {
+    margin-bottom: 50px;
+}
+
+.diet-options h2 {
+    margin-bottom: 10px;
+    color: var(--text-dark);
+    font-size: 2rem;
+}
+
+.section-subtitle {
+    color: var(--text-light);
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+@media (max-width: 1024px) {
+    .options-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .options-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.diet-option-card {
+    background-color: var(--white);
+    border-radius: var(--radius);
+    padding: 30px;
+    text-align: center;
+    box-shadow: var(--shadow-light);
+    transition: var(--transition);
+    border: 3px solid transparent;
+}
+
+.diet-option-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow);
+}
+
+.diet-option-card.bulking {
+    border-color: #FF9800;
+}
+
+.diet-option-card.cutting {
+    border-color: #2196F3;
+}
+
+.diet-option-card.maintenance {
+    border-color: #4CAF50;
+}
+
+.option-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 1.8rem;
+}
+
+.bulking .option-icon {
+    background-color: #FFF3E0;
+    color: #FF9800;
+}
+
+.cutting .option-icon {
+    background-color: #E3F2FD;
+    color: #2196F3;
+}
+
+.maintenance .option-icon {
+    background-color: #E8F5E9;
+    color: #4CAF50;
+}
+
+.diet-option-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: var(--text-dark);
+}
+
+.diet-option-card p {
+    color: var(--text-light);
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.option-features {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+.option-features li {
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-dark);
+}
+
+.option-features i {
+    color: var(--primary-color);
+    font-size: 0.9rem;
+}
+
+.select-diet {
+    margin-top: 10px;
+}
+
+.custom-calories {
+    background-color: var(--white);
+    border-radius: var(--radius);
+    padding: 30px;
+    margin-bottom: 40px;
+    box-shadow: var(--shadow-light);
+}
+
+.custom-calories h2 {
+    margin-bottom: 25px;
+    color: var(--text-dark);
+}
+
+.custom-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.input-with-unit {
+    position: relative;
+}
+
+.input-with-unit .form-control {
+    padding-right: 100px;
+}
+
+.input-unit {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+.calorie-slider-container {
+    margin-top: 20px;
+}
+
+.calorie-slider {
+    width: 100%;
+    height: 8px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: linear-gradient(to right, var(--primary-light), var(--primary-color));
+    border-radius: 4px;
+    outline: none;
+}
+
+.calorie-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary-dark);
+    cursor: pointer;
+    border: 3px solid white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.calorie-slider::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary-dark);
+    cursor: pointer;
+    border: 3px solid white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.slider-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+.meal-preferences {
+    background-color: var(--white);
+    border-radius: var(--radius);
+    padding: 30px;
+    box-shadow: var(--shadow-light);
+}
+
+.meal-preferences h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+    color: var(--text-dark);
+}
+
+.preferences-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+@media (max-width: 768px) {
+    .preferences-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.preference-card {
+    background-color: var(--background);
+    border-radius: var(--radius);
+    padding: 20px;
+}
+
+.preference-card h4 {
+    margin-bottom: 15px;
+    color: var(--text-dark);
+    font-size: 1.1rem;
+}
+
+.food-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.food-tag {
+    padding: 8px 15px;
+    background-color: var(--white);
+    border: 2px solid var(--gray-light);
+    border-radius: 20px;
+    font-size: 0.85rem;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.food-tag:hover {
+    border-color: var(--primary-light);
+    color: var(--primary-color);
+}
+
+.food-tag.active {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}

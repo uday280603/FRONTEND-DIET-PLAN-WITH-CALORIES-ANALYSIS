@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Diet Plan - DietPlan Pro</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/create-diet.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav class="top-navbar">
+            <div class="container">
+                <div class="navbar-brand">
+                    <a href="index.html" class="logo">
+                        <i class="fas fa-apple-alt"></i>
+                        <span>DietPlan Pro</span>
+                    </a>
+                </div>
+                <div class="navbar-right">
+                    <div class="user-profile">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="user-info">
+                            <span class="user-name" id="userNameDisplay">User Name</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="dashboard-content">
+            <aside class="sidebar">
+                <nav class="sidebar-nav">
+                    <ul>
+                        <li class="nav-item">
+                            <a href="dashboard.html">
+                                <i class="fas fa-home"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="calculate-calories.html">
+                                <i class="fas fa-calculator"></i>
+                                <span>Calculate Calories</span>
+                            </a>
+                        </li>
+                        <li class="nav-item active">
+                            <a href="create-diet.html">
+                                <i class="fas fa-utensils"></i>
+                                <span>Create Diet Plan</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="own-recommendation.html">
+                                <i class="fas fa-lightbulb"></i>
+                                <span>Custom Recommendations</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="index.html" id="logoutBtn">
+                                <i class="fas fa-sign-out-alt"></i>
+                                <span>Logout</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <main class="main-content">
+                <div class="container">
+                    <div class="page-header">
+                        <h1><i class="fas fa-utensils"></i> Create Diet Plan</h1>
+                        <p>Select your fitness goal to generate a personalized meal plan</p>
+                    </div>
+
+                    <div class="calories-display">
+                        <div class="calories-card">
+                            <div class="calories-info">
+                                <h3>Your Daily Calorie Target</h3>
+                                <p class="calories-value" id="dailyCaloriesDisplay">0</p>
+                                <p class="calories-source" id="caloriesSource">Not calculated yet</p>
+                            </div>
+                            <div class="calories-actions">
+                                <button class="btn btn-outline" id="recalculateBtn">
+                                    <i class="fas fa-calculator"></i> Recalculate
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="diet-options">
+                        <h2>Choose Your Fitness Goal</h2>
+                        <p class="section-subtitle">Select a goal to generate a personalized diet plan</p>
+                        
+                        <div class="options-grid">
+                            <div class="diet-option-card bulking">
+                                <div class="option-icon">
+                                    <i class="fas fa-weight"></i>
+                                </div>
+                                <h3>Bulking Diet</h3>
+                                <p>Gain muscle mass with a calorie surplus diet</p>
+                                <ul class="option-features">
+                                    <li><i class="fas fa-check"></i> Calorie surplus</li>
+                                    <li><i class="fas fa-check"></i> High protein</li>
+                                    <li><i class="fas fa-check"></i> Muscle building focus</li>
+                                </ul>
+                                <button class="btn btn-primary btn-block select-diet" data-goal="bulking">
+                                    Select Bulking Diet
+                                </button>
+                            </div>
+                            
+                            <div class="diet-option-card cutting">
+                                <div class="option-icon">
+                                    <i class="fas fa-weight"></i>
+                                </div>
+                                <h3>Cutting Diet</h3>
+                                <p>Lose fat while preserving muscle mass</p>
+                                <ul class="option-features">
+                                    <li><i class="fas fa-check"></i> Calorie deficit</li>
+                                    <li><i class="fas fa-check"></i> High protein</li>
+                                    <li><i class="fas fa-check"></i> Fat loss focus</li>
+                                </ul>
+                                <button class="btn btn-primary btn-block select-diet" data-goal="cutting">
+                                    Select Cutting Diet
+                                </button>
+                            </div>
+                            
+                            <div class="diet-option-card maintenance">
+                                <div class="option-icon">
+                                    <i class="fas fa-balance-scale"></i>
+                                </div>
+                                <h3>Maintenance Diet</h3>
+                                <p>Maintain your current weight and composition</p>
+                                <ul class="option-features">
+                                    <li><i class="fas fa-check"></i> Calorie maintenance</li>
+                                    <li><i class="fas fa-check"></i> Balanced macros</li>
+                                    <li><i class="fas fa-check"></i> Weight maintenance</li>
+                                </ul>
+                                <button class="btn btn-primary btn-block select-diet" data-goal="maintenance">
+                                    Select Maintenance Diet
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="custom-calories" id="customCaloriesSection" style="display: none;">
+                        <h2>Customize Your Calories</h2>
+                        <div class="custom-form">
+                            <div class="form-group">
+                                <label for="customCalories">
+                                    <i class="fas fa-fire"></i> Enter Daily Calories
+                                </label>
+                                <div class="input-with-unit">
+                                    <input type="number" id="customCalories" class="form-control" min="1000" max="5000" value="2000">
+                                    <span class="input-unit">calories/day</span>
+                                </div>
+                                <div class="calorie-slider-container">
+                                    <input type="range" id="calorieSlider" min="1000" max="5000" value="2000" step="50" class="calorie-slider">
+                                    <div class="slider-labels">
+                                        <span>1000</span>
+                                        <span>3000</span>
+                                        <span>5000</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary" id="generateDietBtn">
+                                <i class="fas fa-magic"></i> Generate Diet Plan
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="meal-preferences">
+                        <h3><i class="fas fa-cog"></i> Additional Preferences</h3>
+                        <div class="preferences-grid">
+                            <div class="preference-card">
+                                <h4>Diet Type</h4>
+                                <select id="dietType" class="form-control">
+                                    <option value="balanced">Balanced (Mixed)</option>
+                                    <option value="vegetarian">Vegetarian</option>
+                                    <option value="vegan">Vegan</option>
+                                    <option value="keto">Keto (Low Carb)</option>
+                                    <option value="paleo">Paleo</option>
+                                </select>
+                            </div>
+                            <div class="preference-card">
+                                <h4>Meals per Day</h4>
+                                <select id="mealsPerDay" class="form-control">
+                                    <option value="3">3 Meals</option>
+                                    <option value="4" selected>4 Meals</option>
+                                    <option value="5">5 Meals</option>
+                                    <option value="6">6 Meals</option>
+                                </select>
+                            </div>
+                            <div class="preference-card">
+                                <h4>Food Preferences</h4>
+                                <div class="food-tags">
+                                    <span class="food-tag active" data-preference="highProtein">High Protein</span>
+                                    <span class="food-tag" data-preference="lowCarb">Low Carb</span>
+                                    <span class="food-tag" data-preference="dairyFree">Dairy Free</span>
+                                    <span class="food-tag" data-preference="glutenFree">Gluten Free</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/create-diet.js"></script>
+</body>
+</html>

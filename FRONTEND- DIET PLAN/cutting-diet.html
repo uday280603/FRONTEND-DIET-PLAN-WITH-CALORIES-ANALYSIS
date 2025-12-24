@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cutting Diet Plan - DietPlan Pro</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/diet-plans.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav class="top-navbar">
+            <div class="container">
+                <div class="navbar-brand">
+                    <a href="index.html" class="logo">
+                        <i class="fas fa-apple-alt"></i>
+                        <span>DietPlan Pro</span>
+                    </a>
+                </div>
+                <div class="navbar-right">
+                    <div class="user-profile">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="user-info">
+                            <span class="user-name" id="userNameDisplay">User Name</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="dashboard-content">
+            <aside class="sidebar">
+                <nav class="sidebar-nav">
+                    <ul>
+                        <li class="nav-item">
+                            <a href="dashboard.html">
+                                <i class="fas fa-home"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="calculate-calories.html">
+                                <i class="fas fa-calculator"></i>
+                                <span>Calculate Calories</span>
+                            </a>
+                        </li>
+                        <li class="nav-item active">
+                            <a href="create-diet.html">
+                                <i class="fas fa-utensils"></i>
+                                <span>Create Diet Plan</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="own-recommendation.html">
+                                <i class="fas fa-lightbulb"></i>
+                                <span>Custom Recommendations</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="index.html" id="logoutBtn">
+                                <i class="fas fa-sign-out-alt"></i>
+                                <span>Logout</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <main class="main-content">
+                <div class="container">
+                    <div class="page-header">
+                        <h1><i class="fas fa-weight"></i> Cutting Diet Plan</h1>
+                        <p>Fat loss diet plan with calorie deficit for optimal fat burning</p>
+                        <div class="plan-summary">
+                            <div class="summary-item">
+                                <i class="fas fa-fire"></i>
+                                <span><strong id="totalCalories">0</strong> Total Calories</span>
+                            </div>
+                            <div class="summary-item">
+                                <i class="fas fa-utensils"></i>
+                                <span><strong id="mealsPerDay">4</strong> Meals per Day</span>
+                            </div>
+                            <div class="summary-item">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span><strong>7</strong> Day Plan</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="plan-actions">
+                        <button class="btn btn-primary" id="downloadPlanBtn">
+                            <i class="fas fa-download"></i> Download Plan (PDF)
+                        </button>
+                        <button class="btn btn-outline" id="printPlanBtn">
+                            <i class="fas fa-print"></i> Print Plan
+                        </button>
+                        <button class="btn btn-secondary" onclick="window.location.href='create-diet.html'">
+                            <i class="fas fa-edit"></i> Modify Plan
+                        </button>
+                    </div>
+
+                    <div class="diet-plan-content">
+                        <div class="plan-overview">
+                            <h2><i class="fas fa-info-circle"></i> Plan Overview</h2>
+                            <div class="overview-grid">
+                                <div class="overview-card">
+                                    <h3>Goal</h3>
+                                    <p>Fat Loss & Weight Cutting</p>
+                                </div>
+                                <div class="overview-card">
+                                    <h3>Calorie Target</h3>
+                                    <p><span id="calorieTarget">0</span> calories/day</p>
+                                </div>
+                                <div class="overview-card">
+                                    <h3>Protein</h3>
+                                    <p><span id="proteinTarget">0</span>g per day</p>
+                                </div>
+                                <div class="overview-card">
+                                    <h3>Duration</h3>
+                                    <p>7 Days (Weekly Rotation)</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="nutrition-breakdown">
+                            <h2><i class="fas fa-chart-pie"></i> Nutrition Breakdown</h2>
+                            <div class="nutrition-cards">
+                                <div class="nutrition-card protein">
+                                    <h3>Protein</h3>
+                                    <div class="nutrition-value" id="proteinDisplay">0g</div>
+                                    <div class="nutrition-bar">
+                                        <div class="nutrition-fill" id="proteinBar" style="width: 40%"></div>
+                                    </div>
+                                    <p class="nutrition-percent">40% of total</p>
+                                </div>
+                                <div class="nutrition-card carbs">
+                                    <h3>Carbohydrates</h3>
+                                    <div class="nutrition-value" id="carbsDisplay">0g</div>
+                                    <div class="nutrition-bar">
+                                        <div class="nutrition-fill" id="carbsBar" style="width: 30%"></div>
+                                    </div>
+                                    <p class="nutrition-percent">30% of total</p>
+                                </div>
+                                <div class="nutrition-card fats">
+                                    <h3>Fats</h3>
+                                    <div class="nutrition-value" id="fatsDisplay">0g</div>
+                                    <div class="nutrition-bar">
+                                        <div class="nutrition-fill" id="fatsBar" style="width: 30%"></div>
+                                    </div>
+                                    <p class="nutrition-percent">30% of total</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="meal-plan">
+                            <h2><i class="fas fa-calendar-day"></i> 7-Day Meal Plan</h2>
+                            <div class="day-selector">
+                                <button class="day-btn active" data-day="1">Day 1</button>
+                                <button class="day-btn" data-day="2">Day 2</button>
+                                <button class="day-btn" data-day="3">Day 3</button>
+                                <button class="day-btn" data-day="4">Day 4</button>
+                                <button class="day-btn" data-day="5">Day 5</button>
+                                <button class="day-btn" data-day="6">Day 6</button>
+                                <button class="day-btn" data-day="7">Day 7</button>
+                            </div>
+
+                            <div class="day-content active" id="day1">
+                                <h3>Day 1: High Protein, Low Carb</h3>
+                                <div class="meals-grid">
+                                    <div class="meal-card">
+                                        <div class="meal-time breakfast">Breakfast</div>
+                                        <div class="meal-content">
+                                            <h4>Protein Scramble</h4>
+                                            <ul class="meal-items">
+                                                <li>Egg Whites (4) - 68 cal</li>
+                                                <li>Whole Eggs (2) - 140 cal</li>
+                                                <li>Spinach (50g) - 12 cal</li>
+                                                <li>Turkey Bacon (2 slices) - 70 cal</li>
+                                            </ul>
+                                            <div class="meal-total">
+                                                <strong>Total: 290 calories</strong>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="meal-card">
+                                        <div class="meal-time lunch">Lunch</div>
+                                        <div class="meal-content">
+                                            <h4>Grilled Chicken Salad</h4>
+                                            <ul class="meal-items">
+                                                <li>Chicken Breast (150g) - 248 cal</li>
+                                                <li>Mixed Greens (100g) - 25 cal</li>
+                                                <li>Cucumber (100g) - 15 cal</li>
+                                                <li>Olive Oil Dressing (1 tbsp) - 120 cal</li>
+                                            </ul>
+                                            <div class="meal-total">
+                                                <strong>Total: 408 calories</strong>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="meal-card">
+                                        <div class="meal-time snack">Snack</div>
+                                        <div class="meal-content">
+                                            <h4>Greek Yogurt & Berries</h4>
+                                            <ul class="meal-items">
+                                                <li>Greek Yogurt (150g) - 130 cal</li>
+                                                <li>Mixed Berries (100g) - 57 cal</li>
+                                                <li>Almonds (10g) - 58 cal</li>
+                                            </ul>
+                                            <div class="meal-total">
+                                                <strong>Total: 245 calories</strong>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="meal-card">
+                                        <div class="meal-time dinner">Dinner</div>
+                                        <div class="meal-content">
+                                            <h4>Baked Fish & Vegetables</h4>
+                                            <ul class="meal-items">
+                                                <li>White Fish (200g) - 206 cal</li>
+                                                <li>Asparagus (150g) - 30 cal</li>
+                                                <li>Broccoli (150g) - 52 cal</li>
+                                                <li>Lemon Juice & Herbs - 10 cal</li>
+                                            </ul>
+                                            <div class="meal-total">
+                                                <strong>Total: 298 calories</strong>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="day-total">
+                                    <h4>Day 1 Total: <span>1,241 calories</span></h4>
+                                </div>
+                            </div>
+
+                            <div class="day-content" id="day2">
+                                <h3>Day 2: Moderate Carb Day</h3>
+                                <div class="day-placeholder">
+                                    <i class="fas fa-utensils"></i>
+                                    <p>Complete meal plan for Day 2 will be shown here</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grocery-list">
+                            <h2><i class="fas fa-shopping-cart"></i> Grocery List</h2>
+                            <div class="grocery-categories">
+                                <div class="grocery-category">
+                                    <h3>Lean Proteins</h3>
+                                    <ul>
+                                        <li><input type="checkbox"> Chicken Breast - 1kg</li>
+                                        <li><input type="checkbox"> White Fish - 800g</li>
+                                        <li><input type="checkbox"> Egg Whites - 1L</li>
+                                        <li><input type="checkbox"> Turkey Breast - 500g</li>
+                                        <li><input type="checkbox"> Greek Yogurt - 1kg</li>
+                                    </ul>
+                                </div>
+                                <div class="grocery-category">
+                                    <h3>Vegetables</h3>
+                                    <ul>
+                                        <li><input type="checkbox"> Spinach - 400g</li>
+                                        <li><input type="checkbox"> Broccoli - 500g</li>
+                                        <li><input type="checkbox"> Asparagus - 300g</li>
+                                        <li><input type="checkbox"> Mixed Greens - 500g</li>
+                                        <li><input type="checkbox"> Cucumbers - 2 pieces</li>
+                                    </ul>
+                                </div>
+                                <div class="grocery-category">
+                                    <h3>Healthy Fats</h3>
+                                    <ul>
+                                        <li><input type="checkbox"> Avocados - 2 pieces</li>
+                                        <li><input type="checkbox"> Almonds - 200g</li>
+                                        <li><input type="checkbox"> Olive Oil - 250ml</li>
+                                        <li><input type="checkbox"> Chia Seeds - 100g</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <button class="btn btn-outline" id="printGroceryBtn">
+                                <i class="fas fa-print"></i> Print Grocery List
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/diet-plans.js"></script>
+</body>
+</html>

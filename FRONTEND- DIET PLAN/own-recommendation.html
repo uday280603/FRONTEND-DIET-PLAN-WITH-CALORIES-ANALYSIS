@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Food Recommendations - DietPlan Pro</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/own-recommendation.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav class="top-navbar">
+            <div class="container">
+                <div class="navbar-brand">
+                    <a href="index.html" class="logo">
+                        <i class="fas fa-apple-alt"></i>
+                        <span>DietPlan Pro</span>
+                    </a>
+                </div>
+                <div class="navbar-right">
+                    <div class="user-profile">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="user-info">
+                            <span class="user-name" id="userNameDisplay">User Name</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="dashboard-content">
+            <aside class="sidebar">
+                <nav class="sidebar-nav">
+                    <ul>
+                        <li class="nav-item">
+                            <a href="dashboard.html">
+                                <i class="fas fa-home"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="calculate-calories.html">
+                                <i class="fas fa-calculator"></i>
+                                <span>Calculate Calories</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="create-diet.html">
+                                <i class="fas fa-utensils"></i>
+                                <span>Create Diet Plan</span>
+                            </a>
+                        </li>
+                        <li class="nav-item active">
+                            <a href="own-recommendation.html">
+                                <i class="fas fa-lightbulb"></i>
+                                <span>Custom Recommendations</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="index.html" id="logoutBtn">
+                                <i class="fas fa-sign-out-alt"></i>
+                                <span>Logout</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <main class="main-content">
+                <div class="container">
+                    <div class="page-header">
+                        <h1><i class="fas fa-lightbulb"></i> Custom Food Recommendations</h1>
+                        <p>Get personalized food suggestions based on your goals and preferences</p>
+                        <div class="header-stats">
+                            <div class="stat-item">
+                                <i class="fas fa-utensils"></i>
+                                <span><strong>150+</strong> Foods in Database</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-filter"></i>
+                                <span><strong>10+</strong> Categories</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-bullseye"></i>
+                                <span><strong>3</strong> Goal Types</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recommendation-controls">
+                        <div class="controls-card">
+                            <h2><i class="fas fa-sliders-h"></i> Customize Your Preferences</h2>
+                            
+                            <div class="preference-filters">
+                                <div class="filter-group">
+                                    <h3>Primary Goal</h3>
+                                    <div class="filter-options">
+                                        <button class="filter-btn active" data-goal="bulking">
+                                            <i class="fas fa-weight"></i> Bulking
+                                        </button>
+                                        <button class="filter-btn" data-goal="cutting">
+                                            <i class="fas fa-weight"></i> Cutting
+                                        </button>
+                                        <button class="filter-btn" data-goal="maintenance">
+                                            <i class="fas fa-balance-scale"></i> Maintenance
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="filter-group">
+                                    <h3>Meal Type</h3>
+                                    <div class="filter-options">
+                                        <button class="filter-btn active" data-meal="all">
+                                            <i class="fas fa-list"></i> All Meals
+                                        </button>
+                                        <button class="filter-btn" data-meal="breakfast">
+                                            <i class="fas fa-sun"></i> Breakfast
+                                        </button>
+                                        <button class="filter-btn" data-meal="lunch">
+                                            <i class="fas fa-utensils"></i> Lunch
+                                        </button>
+                                        <button class="filter-btn" data-meal="dinner">
+                                            <i class="fas fa-moon"></i> Dinner
+                                        </button>
+                                        <button class="filter-btn" data-meal="snack">
+                                            <i class="fas fa-apple-alt"></i> Snacks
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="filter-group">
+                                    <h3>Diet Restrictions</h3>
+                                    <div class="filter-checkboxes">
+                                        <label class="checkbox">
+                                            <input type="checkbox" id="vegetarian">
+                                            <span>Vegetarian</span>
+                                        </label>
+                                        <label class="checkbox">
+                                            <input type="checkbox" id="vegan">
+                                            <span>Vegan</span>
+                                        </label>
+                                        <label class="checkbox">
+                                            <input type="checkbox" id="glutenFree">
+                                            <span>Gluten Free</span>
+                                        </label>
+                                        <label class="checkbox">
+                                            <input type="checkbox" id="dairyFree">
+                                            <span>Dairy Free</span>
+                                        </label>
+                                        <label class="checkbox">
+                                            <input type="checkbox" id="lowCarb">
+                                            <span>Low Carb</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="filter-group">
+                                    <h3>Calorie Range</h3>
+                                    <div class="calorie-range">
+                                        <div class="range-inputs">
+                                            <div class="range-input">
+                                                <label>Min Calories</label>
+                                                <input type="number" id="minCalories" value="100" min="0" max="1000">
+                                            </div>
+                                            <div class="range-input">
+                                                <label>Max Calories</label>
+                                                <input type="number" id="maxCalories" value="800" min="100" max="2000">
+                                            </div>
+                                        </div>
+                                        <input type="range" id="calorieRange" min="0" max="2000" value="800" class="range-slider">
+                                    </div>
+                                </div>
+                                
+                                <div class="filter-actions">
+                                    <button class="btn btn-primary btn-large" id="generateRecommendations">
+                                        <i class="fas fa-magic"></i> Generate Recommendations
+                                    </button>
+                                    <button class="btn btn-outline" id="resetFilters">
+                                        <i class="fas fa-redo"></i> Reset Filters
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recommendations-results">
+                        <div class="results-header">
+                            <h2><i class="fas fa-list"></i> Recommended Foods</h2>
+                            <div class="results-count">
+                                Showing <span id="resultsCount">12</span> foods
+                            </div>
+                        </div>
+                        
+                        <div class="food-categories">
+                            <div class="category-section">
+                                <h3><i class="fas fa-drumstick-bite"></i> High Protein Foods</h3>
+                                <div class="foods-grid" id="proteinFoods">
+                                    <!-- Protein foods will be loaded here -->
+                                </div>
+                            </div>
+                            
+                            <div class="category-section">
+                                <h3><i class="fas fa-bread-slice"></i> Healthy Carbohydrates</h3>
+                                <div class="foods-grid" id="carbFoods">
+                                    <!-- Carb foods will be loaded here -->
+                                </div>
+                            </div>
+                            
+                            <div class="category-section">
+                                <h3><i class="fas fa-seedling"></i> Fruits & Vegetables</h3>
+                                <div class="foods-grid" id="veggieFoods">
+                                    <!-- Veggie foods will be loaded here -->
+                                </div>
+                            </div>
+                            
+                            <div class="category-section">
+                                <h3><i class="fas fa-oil-can"></i> Healthy Fats</h3>
+                                <div class="foods-grid" id="fatFoods">
+                                    <!-- Fat foods will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="meal-ideas">
+                            <h2><i class="fas fa-lightbulb"></i> Meal Combination Ideas</h2>
+                            <div class="ideas-grid">
+                                <div class="idea-card">
+                                    <div class="idea-header">
+                                        <h3>High Protein Breakfast</h3>
+                                        <span class="idea-calories">450 cal</span>
+                                    </div>
+                                    <div class="idea-content">
+                                        <p><strong>Greek Yogurt Bowl</strong></p>
+                                        <ul>
+                                            <li>Greek Yogurt (200g) - 130 cal</li>
+                                            <li>Whey Protein (1 scoop) - 120 cal</li>
+                                            <li>Mixed Berries (100g) - 57 cal</li>
+                                            <li>Chia Seeds (1 tbsp) - 60 cal</li>
+                                            <li>Almonds (10g) - 58 cal</li>
+                                        </ul>
+                                    </div>
+                                    <div class="idea-macros">
+                                        <span class="macro protein">35g Protein</span>
+                                        <span class="macro carbs">25g Carbs</span>
+                                        <span class="macro fats">12g Fats</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="idea-card">
+                                    <div class="idea-header">
+                                        <h3>Balanced Lunch</h3>
+                                        <span class="idea-calories">620 cal</span>
+                                    </div>
+                                    <div class="idea-content">
+                                        <p><strong>Chicken Quinoa Bowl</strong></p>
+                                        <ul>
+                                            <li>Chicken Breast (150g) - 248 cal</li>
+                                            <li>Quinoa (150g cooked) - 180 cal</li>
+                                            <li>Avocado (50g) - 80 cal</li>
+                                            <li>Mixed Vegetables (150g) - 75 cal</li>
+                                            <li>Olive Oil (1 tsp) - 40 cal</li>
+                                        </ul>
+                                    </div>
+                                    <div class="idea-macros">
+                                        <span class="macro protein">42g Protein</span>
+                                        <span class="macro carbs">55g Carbs</span>
+                                        <span class="macro fats">18g Fats</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="idea-card">
+                                    <div class="idea-header">
+                                        <h3>Post-Workout Snack</h3>
+                                        <span class="idea-calories">320 cal</span>
+                                    </div>
+                                    <div class="idea-content">
+                                        <p><strong>Protein Smoothie</strong></p>
+                                        <ul>
+                                            <li>Banana (1 medium) - 105 cal</li>
+                                            <li>Whey Protein (1 scoop) - 120 cal</li>
+                                            <li>Milk (200ml) - 130 cal</li>
+                                            <li>Peanut Butter (1 tsp) - 32 cal</li>
+                                        </ul>
+                                    </div>
+                                    <div class="idea-macros">
+                                        <span class="macro protein">30g Protein</span>
+                                        <span class="macro carbs">35g Carbs</span>
+                                        <span class="macro fats">8g Fats</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="save-recommendations">
+                            <h3><i class="fas fa-save"></i> Save Your Recommendations</h3>
+                            <p>Save your favorite foods to create custom meal plans</p>
+                            <div class="save-actions">
+                                <button class="btn btn-primary" id="saveFavoritesBtn">
+                                    <i class="fas fa-heart"></i> Save Selected Foods
+                                </button>
+                                <button class="btn btn-outline" id="createCustomPlanBtn">
+                                    <i class="fas fa-plus-circle"></i> Create Custom Plan
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/own-recommendation.js"></script>
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculate Calories - DietPlan Pro</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/calculate.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav class="top-navbar">
+            <div class="container">
+                <div class="navbar-brand">
+                    <a href="index.html" class="logo">
+                        <i class="fas fa-apple-alt"></i>
+                        <span>DietPlan Pro</span>
+                    </a>
+                </div>
+                <div class="navbar-right">
+                    <div class="user-profile">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="user-info">
+                            <span class="user-name" id="userNameDisplay">User Name</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="dashboard-content">
+            <aside class="sidebar">
+                <nav class="sidebar-nav">
+                    <ul>
+                        <li class="nav-item">
+                            <a href="dashboard.html">
+                                <i class="fas fa-home"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item active">
+                            <a href="calculate-calories.html">
+                                <i class="fas fa-calculator"></i>
+                                <span>Calculate Calories</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="create-diet.html">
+                                <i class="fas fa-utensils"></i>
+                                <span>Create Diet Plan</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="own-recommendation.html">
+                                <i class="fas fa-lightbulb"></i>
+                                <span>Custom Recommendations</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="index.html" id="logoutBtn">
+                                <i class="fas fa-sign-out-alt"></i>
+                                <span>Logout</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <main class="main-content">
+                <div class="container">
+                    <div class="page-header">
+                        <h1><i class="fas fa-calculator"></i> Calorie Calculator</h1>
+                        <p>Calculate your daily calorie needs based on your personal information and goals</p>
+                    </div>
+
+                    <div class="calculator-container">
+                        <div class="calculator-card">
+                            <div class="calculator-form">
+                                <h2>Enter Your Details</h2>
+                                
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label for="age">
+                                            <i class="fas fa-birthday-cake"></i> Age (years)
+                                        </label>
+                                        <input type="number" id="age" class="form-control" min="10" max="100" value="25">
+                                        <div class="input-note">Age between 10-100 years</div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="weight">
+                                            <i class="fas fa-weight"></i> Weight (kg)
+                                        </label>
+                                        <input type="number" id="weight" class="form-control" min="30" max="300" value="70">
+                                        <div class="input-note">Weight in kilograms</div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="height">
+                                            <i class="fas fa-ruler-vertical"></i> Height (cm)
+                                        </label>
+                                        <input type="number" id="height" class="form-control" min="100" max="250" value="175">
+                                        <div class="input-note">Height in centimeters</div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="gender">
+                                            <i class="fas fa-venus-mars"></i> Gender
+                                        </label>
+                                        <select id="gender" class="form-control">
+                                            <option value="male">Male</option>
+                                            <option value="female">Female</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="activityLevel">
+                                            <i class="fas fa-running"></i> Activity Level
+                                        </label>
+                                        <select id="activityLevel" class="form-control">
+                                            <option value="sedentary">Sedentary (little or no exercise)</option>
+                                            <option value="light">Light (exercise 1-3 days/week)</option>
+                                            <option value="moderate" selected>Moderate (exercise 3-5 days/week)</option>
+                                            <option value="active">Active (exercise 6-7 days/week)</option>
+                                            <option value="veryActive">Very Active (hard exercise 6-7 days/week)</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="goal">
+                                            <i class="fas fa-bullseye"></i> Goal
+                                        </label>
+                                        <select id="goal" class="form-control">
+                                            <option value="weightLoss">Weight Loss</option>
+                                            <option value="maintenance">Maintenance</option>
+                                            <option value="muscleGain" selected>Muscle Gain</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-actions">
+                                    <button class="btn btn-primary btn-large" id="calculateBtn">
+                                        <i class="fas fa-calculator"></i> Calculate Calories
+                                    </button>
+                                    <button class="btn btn-outline" id="resetBtn">
+                                        <i class="fas fa-redo"></i> Reset
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="calculator-results" id="resultsSection">
+                                <h2>Your Results</h2>
+                                <div class="results-placeholder">
+                                    <i class="fas fa-chart-bar"></i>
+                                    <p>Enter your details and click "Calculate Calories" to see your results</p>
+                                </div>
+                                
+                                <div class="results-content" id="resultsContent" style="display: none;">
+                                    <div class="result-card bmr">
+                                        <div class="result-icon">
+                                            <i class="fas fa-heartbeat"></i>
+                                        </div>
+                                        <div class="result-info">
+                                            <h3>BMR</h3>
+                                            <p class="result-value" id="bmrValue">0</p>
+                                            <p class="result-label">Basal Metabolic Rate</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="result-card tdee">
+                                        <div class="result-icon">
+                                            <i class="fas fa-fire"></i>
+                                        </div>
+                                        <div class="result-info">
+                                            <h3>TDEE</h3>
+                                            <p class="result-value" id="tdeeValue">0</p>
+                                            <p class="result-label">Total Daily Energy Expenditure</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="result-card goalCalories">
+                                        <div class="result-icon">
+                                            <i class="fas fa-bullseye"></i>
+                                        </div>
+                                        <div class="result-info">
+                                            <h3>Daily Calories</h3>
+                                            <p class="result-value" id="goalCaloriesValue">0</p>
+                                            <p class="result-label">For your selected goal</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="result-card bmi">
+                                        <div class="result-icon">
+                                            <i class="fas fa-chart-line"></i>
+                                        </div>
+                                        <div class="result-info">
+                                            <h3>BMI</h3>
+                                            <p class="result-value" id="bmiValue">0</p>
+                                            <p class="result-label" id="bmiCategory">Normal weight</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="calorie-breakdown">
+                                        <h3>Macronutrient Breakdown</h3>
+                                        <div class="macros-grid">
+                                            <div class="macro-card protein">
+                                                <div class="macro-header">
+                                                    <i class="fas fa-drumstick-bite"></i>
+                                                    <h4>Protein</h4>
+                                                </div>
+                                                <p class="macro-value" id="proteinValue">0g</p>
+                                                <div class="macro-bar">
+                                                    <div class="macro-fill" id="proteinBar"></div>
+                                                </div>
+                                                <p class="macro-percentage" id="proteinPercentage">30%</p>
+                                            </div>
+                                            
+                                            <div class="macro-card carbs">
+                                                <div class="macro-header">
+                                                    <i class="fas fa-bread-slice"></i>
+                                                    <h4>Carbs</h4>
+                                                </div>
+                                                <p class="macro-value" id="carbsValue">0g</p>
+                                                <div class="macro-bar">
+                                                    <div class="macro-fill" id="carbsBar"></div>
+                                                </div>
+                                                <p class="macro-percentage" id="carbsPercentage">40%</p>
+                                            </div>
+                                            
+                                            <div class="macro-card fats">
+                                                <div class="macro-header">
+                                                    <i class="fas fa-oil-can"></i>
+                                                    <h4>Fats</h4>
+                                                </div>
+                                                <p class="macro-value" id="fatsValue">0g</p>
+                                                <div class="macro-bar">
+                                                    <div class="macro-fill" id="fatsBar"></div>
+                                                </div>
+                                                <p class="macro-percentage" id="fatsPercentage">30%</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="action-buttons">
+                                        <button class="btn btn-secondary" id="saveResultsBtn">
+                                            <i class="fas fa-save"></i> Save Results
+                                        </button>
+                                        <button class="btn btn-outline" id="createDietBtn">
+                                            <i class="fas fa-utensils"></i> Create Diet Plan
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="info-section">
+                            <h3><i class="fas fa-info-circle"></i> Understanding Your Results</h3>
+                            <div class="info-cards">
+                                <div class="info-card">
+                                    <h4>BMR (Basal Metabolic Rate)</h4>
+                                    <p>The number of calories your body needs at complete rest to maintain basic functions like breathing and circulation.</p>
+                                </div>
+                                <div class="info-card">
+                                    <h4>TDEE (Total Daily Energy Expenditure)</h4>
+                                    <p>The total number of calories you burn each day, including physical activity and digestion.</p>
+                                </div>
+                                <div class="info-card">
+                                    <h4>BMI (Body Mass Index)</h4>
+                                    <p>A measure of body fat based on your weight in relation to your height.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/calculate.js"></script>
+</body>
+</html>

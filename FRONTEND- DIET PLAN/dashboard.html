@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - DietPlan Pro</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Top Navigation Bar -->
+        <nav class="top-navbar">
+            <div class="container">
+                <div class="navbar-brand">
+                    <a href="index.html" class="logo">
+                        <i class="fas fa-apple-alt"></i>
+                        <span>DietPlan Pro</span>
+                    </a>
+                </div>
+                
+                <div class="navbar-right">
+                    <div class="user-profile">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="user-info">
+                            <span class="user-name" id="userNameDisplay">User Name</span>
+                            <span class="user-email" id="userEmailDisplay">user@example.com</span>
+                        </div>
+                        <div class="dropdown-arrow">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="dashboard-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <nav class="sidebar-nav">
+                    <ul>
+                        <li class="nav-item active">
+                            <a href="dashboard.html">
+                                <i class="fas fa-home"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="calculate-calories.html">
+                                <i class="fas fa-calculator"></i>
+                                <span>Calculate Calories</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="create-diet.html">
+                                <i class="fas fa-utensils"></i>
+                                <span>Create Diet Plan</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="own-recommendation.html">
+                                <i class="fas fa-lightbulb"></i>
+                                <span>Custom Recommendations</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="index.html" id="logoutBtn">
+                                <i class="fas fa-sign-out-alt"></i>
+                                <span>Logout</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <div class="container">
+                    <!-- Welcome Section -->
+                    <div class="welcome-section">
+                        <h1>Welcome back, <span id="welcomeUserName">User</span>!</h1>
+                        <p>Here's your fitness dashboard. Track your progress and manage your diet plans.</p>
+                    </div>
+
+                    <!-- Stats Cards -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background-color: #E3F2FD;">
+                                <i class="fas fa-fire" style="color: #2196F3;"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="dailyCalories">0</h3>
+                                <p>Daily Calories</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background-color: #E8F5E9;">
+                                <i class="fas fa-weight" style="color: #4CAF50;"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="currentWeight">-- kg</h3>
+                                <p>Current Weight</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background-color: #FFF3E0;">
+                                <i class="fas fa-chart-line" style="color: #FF9800;"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="bmiValue">--</h3>
+                                <p>BMI Score</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background-color: #F3E5F5;">
+                                <i class="fas fa-bullseye" style="color: #9C27B0;"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="goalsAchieved">0</h3>
+                                <p>Goals Achieved</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="quick-actions">
+                        <h2>Quick Actions</h2>
+                        <div class="actions-grid">
+                            <a href="calculate-calories.html" class="action-card">
+                                <div class="action-icon">
+                                    <i class="fas fa-calculator"></i>
+                                </div>
+                                <h3>Calculate Calories</h3>
+                                <p>Calculate your daily calorie needs</p>
+                            </a>
+                            <a href="create-diet.html" class="action-card">
+                                <div class="action-icon">
+                                    <i class="fas fa-utensils"></i>
+                                </div>
+                                <h3>Create Diet Plan</h3>
+                                <p>Generate personalized meal plans</p>
+                            </a>
+                            <a href="own-recommendation.html" class="action-card">
+                                <div class="action-icon">
+                                    <i class="fas fa-lightbulb"></i>
+                                </div>
+                                <h3>Custom Recommendations</h3>
+                                <p>Get food suggestions based on your goals</p>
+                            </a>
+                            <div class="action-card" id="viewProgressBtn">
+                                <div class="action-icon">
+                                    <i class="fas fa-chart-bar"></i>
+                                </div>
+                                <h3>View Progress</h3>
+                                <p>Track your fitness journey</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="recent-activity">
+                        <h2>Recent Activity</h2>
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-calculator"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <h4>Calorie Calculation</h4>
+                                    <p>You calculated your daily calories</p>
+                                    <span class="activity-time">2 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-utensils"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <h4>Diet Plan Created</h4>
+                                    <p>You created a new bulking diet plan</p>
+                                    <span class="activity-time">1 day ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-user-plus"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <h4>Account Created</h4>
+                                    <p>You joined DietPlan Pro</p>
+                                    <span class="activity-time">3 days ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
